@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard – CloudLearn</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">☁</div>
+                <span class="sidebar-logo-text">Cloud<span>Learn</span></span>
+            </div>
+            <div class="sidebar-section">Main Menu</div>
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="teacher-dashboard.html">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a class="nav-item" href="#" onclick="CL.openModal('create-course-modal')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    Manage Courses
+                    <span class="nav-badge">3</span>
+                </a>
+                <a class="nav-item" href="#" onclick="CL.openModal('create-quiz-modal')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    Create Quiz
+                </a>
+                <a class="nav-item" href="#" onclick="switchTab('analytics')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    Student Performance
+                </a>
+                <div class="sidebar-section">Account</div>
+                <a class="nav-item" href="#" onclick="CL.openModal('profile-modal')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar user-avatar-display">CW</div>
+                    <div class="sidebar-user-info">
+                        <p class="user-name-display">Carol White</p>
+                        <span class="user-role-display">Teacher</span>
+                    </div>
+                </div>
+                <div style="padding:6px 10px 0">
+                    <button class="logout-btn btn btn-ghost btn-sm" style="width:100%;justify-content:center">Sign
+                        Out</button>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header class="topbar">
+                <button class="topbar-menu-btn" id="menu-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <span class="topbar-title">Teacher Dashboard</span>
+                <div class="topbar-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" placeholder="Search students…" />
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrap">
+                        <button class="topbar-btn notif-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                            </svg>
+                            <span class="notif-badge">2</span>
+                        </button>
+                        <div class="notif-dropdown">
+                            <div class="notif-header">
+                                <h5>Notifications</h5><button class="btn btn-ghost btn-sm">Mark all read</button>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>Grace Kim scored <strong>100%</strong> on Python Basics</p><span>1 hour
+                                        ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>5 students enrolled in <strong>Data Science with R</strong></p><span>3 hours
+                                        ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="theme-toggle topbar-btn">
+                        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-header">
+                    <div class="page-header-row">
+                        <div>
+                            <h2>Hello, <span class="text-gradient">Carol</span> 👩‍🏫</h2>
+                            <p>Manage your courses, quizzes, and monitor student performance.</p>
+                        </div>
+                        <div style="display:flex;gap:10px">
+                            <button class="btn btn-ghost" onclick="CL.openModal('create-quiz-modal')">+ New
+                                Quiz</button>
+                            <button class="btn btn-primary" onclick="CL.openModal('create-course-modal')">+ New
+                                Course</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat Cards -->
+                <div class="grid-4 mb-24">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">📚</div>
+                        <div>
+                            <div class="stat-label">My Courses</div>
+                            <div class="stat-value" data-count="3">3</div>
+                            <div class="stat-trend up">▲ 1 new</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-purple">👥</div>
+                        <div>
+                            <div class="stat-label">Total Students</div>
+                            <div class="stat-value" data-count="107">107</div>
+                            <div class="stat-trend up">▲ 12 new</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-green">✏️</div>
+                        <div>
+                            <div class="stat-label">Quizzes Created</div>
+                            <div class="stat-value" data-count="5">5</div>
+                            <div class="stat-trend up">▲ 2 active</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-orange">🏆</div>
+                        <div>
+                            <div class="stat-label">Class Avg. Score</div>
+                            <div class="stat-value">76%</div>
+                            <div class="stat-trend up">▲ +4% this week</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="grid-2 mb-24">
+                    <div class="section-card" style="margin:0">
+                        <div class="section-header"><span class="section-title">📊 Quiz Score Analytics</span></div>
+                        <div class="chart-wrap" style="height:240px"><canvas id="quizScoreChart"></canvas></div>
+                    </div>
+                    <div class="section-card" style="margin:0">
+                        <div class="section-header"><span class="section-title">📈 My Courses at a Glance</span></div>
+                        <div style="display:flex;flex-direction:column;gap:16px;margin-top:4px">
+                            <div>
+                                <div
+                                    style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.88rem">
+                                    <span>🐍 Introduction to Python</span><span
+                                        style="font-weight:700;color:var(--primary)">42 students</span>
+                                </div>
+                                <div class="progress-bar" style="height:10px">
+                                    <div class="progress-fill" style="width:84%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.88rem">
+                                    <span>📊 Data Science with R</span><span
+                                        style="font-weight:700;color:var(--primary)">29 students</span>
+                                </div>
+                                <div class="progress-bar" style="height:10px">
+                                    <div class="progress-fill progress-fill-success" style="width:60%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.88rem">
+                                    <span>🎨 UI/UX Design Principles</span><span
+                                        style="font-weight:700;color:var(--primary)">36 students</span>
+                                </div>
+                                <div class="progress-bar" style="height:10px">
+                                    <div class="progress-fill progress-fill-warning" style="width:72%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Results Table -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-title">📋 Student Quiz Results</span>
+                        <div style="display:flex;gap:8px">
+                            <select class="form-control" style="width:auto;padding:6px 12px;font-size:0.82rem"
+                                id="quiz-filter" onchange="filterResults()">
+                                <option value="all">All Quizzes</option>
+                                <option value="1">Python Basics Quiz</option>
+                                <option value="2">HTML & CSS Fundamentals</option>
+                                <option value="3">ML Algorithms Quiz</option>
+                            </select>
+                            <button class="btn btn-ghost btn-sm"
+                                onclick="CL.showToast('Exporting report…','info')">Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Quiz</th>
+                                    <th>Score</th>
+                                    <th>Performance</th>
+                                    <th>Date</th>
+                                    <th>Time Taken</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div class="modal-overlay" id="create-course-modal">
+        <div class="modal" style="max-width:560px">
+            <div class="modal-header">
+                <h3 class="modal-title">📚 Create New Course</h3><button class="modal-close">✕</button>
+            </div>
+            <div class="form-group"><label class="form-label">Course Title</label><input class="form-control"
+                    placeholder="e.g. Advanced Python Programming" /></div>
+            <div class="grid-2">
+                <div class="form-group"><label class="form-label">Category</label><select class="form-control">
+                        <option>Programming</option>
+                        <option>Web Dev</option>
+                        <option>Data Science</option>
+                        <option>AI/ML</option>
+                        <option>Cloud</option>
+                        <option>Design</option>
+                        <option>Security</option>
+                    </select></div>
+                <div class="form-group"><label class="form-label">Duration</label><input class="form-control"
+                        placeholder="e.g. 8 weeks" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" rows="3"
+                    placeholder="Brief course description…"></textarea></div>
+            <div class="modal-footer"><button class="btn btn-ghost" data-modal-close>Cancel</button><button
+                    class="btn btn-primary"
+                    onclick="CL.showToast('Course created!','success');CL.closeModal('create-course-modal')">Create
+                    Course</button></div>
+        </div>
+    </div>
+
+    <!-- Create Quiz Modal -->
+    <div class="modal-overlay" id="create-quiz-modal">
+        <div class="modal" style="max-width:600px">
+            <div class="modal-header">
+                <h3 class="modal-title">✏️ Quiz Builder</h3><button class="modal-close">✕</button>
+            </div>
+            <div class="form-group"><label class="form-label">Quiz Title</label><input class="form-control"
+                    placeholder="e.g. Python Advanced Concepts" /></div>
+            <div class="grid-2">
+                <div class="form-group"><label class="form-label">Course</label><select class="form-control">
+                        <option>Introduction to Python</option>
+                        <option>Data Science with R</option>
+                        <option>UI/UX Design Principles</option>
+                    </select></div>
+                <div class="form-group"><label class="form-label">Time Limit (minutes)</label><input type="number"
+                        class="form-control" value="20" /></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Question 1</label>
+                <input class="form-control mb-8" placeholder="Enter question text…" />
+                <div class="grid-2" style="gap:8px">
+                    <input class="form-control" placeholder="Option A" />
+                    <input class="form-control" placeholder="Option B" />
+                    <input class="form-control" placeholder="Option C" />
+                    <input class="form-control" placeholder="Option D" />
+                </div>
+                <select class="form-control" style="margin-top:8px">
+                    <option>Correct Answer: A</option>
+                    <option>Correct Answer: B</option>
+                    <option>Correct Answer: C</option>
+                    <option>Correct Answer: D</option>
+                </select>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="CL.showToast('Question added!','info')">+ Add Another
+                Question</button>
+            <div class="modal-footer"><button class="btn btn-ghost" data-modal-close>Cancel</button><button
+                    class="btn btn-primary"
+                    onclick="CL.showToast('Quiz published!','success');CL.closeModal('create-quiz-modal')">Publish
+                    Quiz</button></div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">My Profile</h3><button class="modal-close">✕</button>
+            </div>
+            <div style="text-align:center;margin-bottom:20px">
+                <div class="avatar avatar-xl" style="margin:0 auto 12px">CW</div>
+                <h3>Carol White</h3><span class="badge badge-teacher">Teacher</span>
+            </div>
+            <div class="form-group"><label class="form-label">Display Name</label><input class="form-control"
+                    value="Carol White" /></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control"
+                    value="carol@cloudlearn.io" type="email" /></div>
+            <div class="form-group"><label class="form-label">Specialization</label><input class="form-control"
+                    value="Python, Data Science, UI/UX" /></div>
+            <div class="modal-footer"><button class="btn btn-ghost" data-modal-close>Cancel</button><button
+                    class="btn btn-primary"
+                    onclick="CL.showToast('Profile updated!','success');CL.closeModal('profile-modal')">Save
+                    Changes</button></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('cl-data-ready', () => {
+            CLDB.renderResultsTable('results-tbody', CLDB.getResultsByTeacher());
+        });
+        function filterResults() {
+            const val = document.getElementById('quiz-filter').value;
+            const filtered = val === 'all' ? CLDB.getResultsByTeacher() : CLDB.getResultsByTeacher().filter(r => r.quizId == val);
+            CLDB.renderResultsTable('results-tbody', filtered);
+        }
+    </script>
+</body>
+
+</html>

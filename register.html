@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register – CloudLearn</title>
+    <meta name="description" content="Create your free CloudLearn account and start learning today." />
+    <link rel="stylesheet" href="css/global.css" />
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-bg {
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            background: var(--bg);
+        }
+
+        .auth-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 40px 36px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .auth-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .auth-logo-text {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .auth-logo-text span {
+            color: var(--primary);
+        }
+
+        .auth-heading {
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .auth-sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 26px;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap .form-control {
+            padding-right: 44px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-muted);
+            padding: 0;
+        }
+
+        .grid-2-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .role-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .role-pill {
+            flex: 1;
+            min-width: 80px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-card);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .role-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(91, 108, 246, 0.04);
+        }
+
+        .role-pill.selected {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(91, 108, 246, 0.08);
+        }
+
+        .role-pill .pill-icon {
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .auth-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+        }
+
+        .auth-visual-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            max-width: 340px;
+        }
+
+        .auth-visual-icon {
+            font-size: 4.5rem;
+            margin-bottom: 28px;
+        }
+
+        .auth-visual h2 {
+            color: white;
+            margin-bottom: 14px;
+            font-size: 1.8rem;
+        }
+
+        .auth-visual p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .step-list {
+            margin-top: 32px;
+            text-align: left;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.88rem;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .topbar-actions-minimal {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .auth-visual {
+                display: none;
+            }
+
+            .auth-card {
+                padding: 28px 20px;
+            }
+
+            .grid-2-form {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar-actions-minimal">
+        <button class="theme-toggle" title="Toggle theme">
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="display:none">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </div>
+
+    <div class="auth-bg">
+        <!-- Left: Form -->
+        <div class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <div class="auth-logo-icon">☁</div>
+                    <span class="auth-logo-text">Cloud<span>Learn</span></span>
+                </div>
+                <h1 class="auth-heading">Create Account ✨</h1>
+                <p class="auth-sub">Join thousands of learners on CloudLearn today</p>
+
+                <form id="register-form" novalidate>
+                    <div class="grid-2-form">
+                        <div class="form-group">
+                            <label class="form-label" for="reg-name">Full Name</label>
+                            <input id="reg-name" type="text" class="form-control" placeholder="Jane Doe"
+                                autocomplete="name" />
+                            <span class="form-error" id="reg-name-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-email">Email Address</label>
+                            <input id="reg-email" type="email" class="form-control" placeholder="you@example.com"
+                                autocomplete="email" />
+                            <span class="form-error" id="reg-email-error"></span>
+                        </div>
+                    </div>
+                    <div class="grid-2-form">
+                        <div class="form-group">
+                            <label class="form-label" for="reg-password">Password</label>
+                            <div class="password-wrap">
+                                <input id="reg-password" type="password" class="form-control"
+                                    placeholder="Min. 6 characters" />
+                                <button type="button" class="password-toggle">👁️</button>
+                            </div>
+                            <span class="form-error" id="reg-password-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-confirm">Confirm Password</label>
+                            <div class="password-wrap">
+                                <input id="reg-confirm" type="password" class="form-control"
+                                    placeholder="Repeat password" />
+                                <button type="button" class="password-toggle">👁️</button>
+                            </div>
+                            <span class="form-error" id="reg-confirm-error"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">I am a…</label>
+                        <div class="role-pills">
+                            <div class="role-pill" data-role="student" onclick="selectRole('student', this)">
+                                <span class="pill-icon">🎓</span>Student
+                            </div>
+                            <div class="role-pill" data-role="teacher" onclick="selectRole('teacher', this)">
+                                <span class="pill-icon">👩‍🏫</span>Teacher
+                            </div>
+                            <div class="role-pill" data-role="admin" onclick="selectRole('admin', this)">
+                                <span class="pill-icon">⚙️</span>Admin
+                            </div>
+                        </div>
+                        <input type="hidden" id="reg-role" value="" />
+                        <span class="form-error" id="reg-role-error"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width:100%;justify-content:center;padding:13px;margin-top:4px">
+                        Create Free Account
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="login.html">Sign In</a>
+                </div>
+                <div class="auth-footer" style="margin-top:6px">
+                    <a href="index.html">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Visual -->
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <div class="auth-visual-icon">🚀</div>
+                <h2>Get Started in 3 Steps</h2>
+                <p>Creating your CloudLearn account is quick and completely free.</p>
+                <div class="step-list">
+                    <div class="step-item"><span class="step-num">1</span>Fill in your details and choose a role</div>
+                    <div class="step-item"><span class="step-num">2</span>Access your personalized dashboard</div>
+                    <div class="step-item"><span class="step-num">3</span>Start learning, teaching, or managing!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function selectRole(role, el) {
+            document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('reg-role').value = role;
+            // clear error
+            const err = document.getElementById('reg-role-error');
+            if (err) err.classList.remove('show');
+        }
+    </script>
+</body>
+
+</html>

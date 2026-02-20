@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – CloudLearn</title>
+    <meta name="description" content="Sign in to CloudLearn to access your personalized dashboard." />
+    <link rel="stylesheet" href="css/global.css" />
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-bg {
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            background: var(--bg);
+        }
+
+        /* ── Left panel ── */
+        .auth-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 40px 36px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .auth-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .auth-logo-text {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .auth-logo-text span {
+            color: var(--primary);
+        }
+
+        .auth-heading {
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .auth-sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap .form-control {
+            padding-right: 44px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-muted);
+            padding: 0;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .auth-divider span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .demo-box {
+            background: var(--bg-code);
+            border: 1px solid rgba(91, 108, 246, 0.2);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin-top: 20px;
+        }
+
+        .demo-box h5 {
+            font-size: 0.82rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .demo-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            padding: 3px 0;
+            color: var(--text-muted);
+        }
+
+        .demo-row span {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .demo-btn {
+            font-size: 0.75rem;
+            color: var(--primary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            font-weight: 600;
+        }
+
+        .demo-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* ── Right panel ── */
+        .auth-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+        }
+
+        .auth-visual-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            max-width: 380px;
+        }
+
+        .auth-visual-icon {
+            font-size: 5rem;
+            margin-bottom: 32px;
+        }
+
+        .auth-visual h2 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 2rem;
+        }
+
+        .auth-visual p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .auth-visual-features {
+            margin-top: 36px;
+            text-align: left;
+        }
+
+        .auth-visual-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            padding: 8px 0;
+        }
+
+        .auth-visual-feature .check {
+            width: 22px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .topbar-actions-minimal {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .auth-visual {
+                display: none;
+            }
+
+            .auth-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar-actions-minimal">
+        <button class="theme-toggle" title="Toggle theme">
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="display:none">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </div>
+
+    <div class="auth-bg">
+        <!-- Left: Form -->
+        <div class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <div class="auth-logo-icon">☁</div>
+                    <span class="auth-logo-text">Cloud<span>Learn</span></span>
+                </div>
+                <h1 class="auth-heading">Welcome back 👋</h1>
+                <p class="auth-sub">Sign in to continue to your dashboard</p>
+
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email Address</label>
+                        <div class="input-icon-wrap">
+                            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <input id="login-email" type="email" class="form-control" placeholder="you@example.com"
+                                autocomplete="email" />
+                        </div>
+                        <span class="form-error" id="login-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <div class="password-wrap">
+                            <input id="login-password" type="password" class="form-control"
+                                placeholder="Enter your password" autocomplete="current-password" />
+                            <button type="button" class="password-toggle" title="Show/hide password">👁️</button>
+                        </div>
+                        <span class="form-error" id="login-password-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-role">Login As</label>
+                        <select id="login-role" class="form-control">
+                            <option value="">Select your role…</option>
+                            <option value="student">🎓 Student</option>
+                            <option value="teacher">👩‍🏫 Teacher</option>
+                            <option value="admin">⚙️ Admin</option>
+                        </select>
+                        <span class="form-error" id="login-role-error"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width:100%;justify-content:center;padding:13px">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="auth-divider"><span>Demo Credentials</span></div>
+                <div class="demo-box">
+                    <h5>🔑 Quick Login</h5>
+                    <div class="demo-row">Student <span>frank@cloudlearn.io / student123</span> <button class="demo-btn"
+                            onclick="fillCreds('student')">Use</button></div>
+                    <div class="demo-row">Teacher <span>carol@cloudlearn.io / teacher123</span> <button class="demo-btn"
+                            onclick="fillCreds('teacher')">Use</button></div>
+                    <div class="demo-row">Admin <span>admin@cloudlearn.io / admin123</span> <button class="demo-btn"
+                            onclick="fillCreds('admin')">Use</button></div>
+                </div>
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="register.html">Create one</a>
+                </div>
+                <div class="auth-footer" style="margin-top:6px">
+                    <a href="index.html">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Visual -->
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <div class="auth-visual-icon">🎓</div>
+                <h2>Learn Without Limits</h2>
+                <p>Access world-class courses, take quizzes, and track your performance — all in one beautiful platform.
+                </p>
+                <div class="auth-visual-features">
+                    <div class="auth-visual-feature"><span class="check">✓</span> 500+ Courses across all domains</div>
+                    <div class="auth-visual-feature"><span class="check">✓</span> Smart quizzes with instant feedback
+                    </div>
+                    <div class="auth-visual-feature"><span class="check">✓</span> Real-time performance analytics</div>
+                    <div class="auth-visual-feature"><span class="check">✓</span> Mobile-friendly, learn anywhere</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const DEMO = {
+            student: { email: 'frank@cloudlearn.io', password: 'student123', role: 'student' },
+            teacher: { email: 'carol@cloudlearn.io', password: 'teacher123', role: 'teacher' },
+            admin: { email: 'admin@cloudlearn.io', password: 'admin123', role: 'admin' },
+        };
+        function fillCreds(role) {
+            const c = DEMO[role];
+            document.getElementById('login-email').value = c.email;
+            document.getElementById('login-password').value = c.password;
+            document.getElementById('login-role').value = c.role;
+        }
+    </script>
+</body>
+
+</html>

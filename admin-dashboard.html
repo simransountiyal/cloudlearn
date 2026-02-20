@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard – CloudLearn</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">☁</div>
+                <span class="sidebar-logo-text">Cloud<span>Learn</span></span>
+            </div>
+            <div class="sidebar-section">Admin Panel</div>
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="admin-dashboard.html">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    Overview
+                </a>
+                <a class="nav-item" href="#" onclick="showTab('users')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    Manage Users
+                    <span class="nav-badge">10</span>
+                </a>
+                <a class="nav-item" href="#" onclick="showTab('courses')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    Manage Courses
+                    <span class="nav-badge">8</span>
+                </a>
+                <a class="nav-item" href="#" onclick="showTab('analytics')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    System Analytics
+                </a>
+                <div class="sidebar-section">Account</div>
+                <a class="nav-item" href="#" onclick="CL.openModal('profile-modal')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar user-avatar-display">JD</div>
+                    <div class="sidebar-user-info">
+                        <p class="user-name-display">Jack Davis</p>
+                        <span class="user-role-display">Admin</span>
+                    </div>
+                </div>
+                <div style="padding:6px 10px 0">
+                    <button class="logout-btn btn btn-ghost btn-sm" style="width:100%;justify-content:center">Sign
+                        Out</button>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header class="topbar">
+                <button class="topbar-menu-btn" id="menu-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <span class="topbar-title" id="page-title">Admin Overview</span>
+                <div class="topbar-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" placeholder="Search users, courses…" id="search-input"
+                        oninput="filterTable(this.value)" />
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrap">
+                        <button class="topbar-btn notif-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                            </svg>
+                            <span class="notif-badge">3</span>
+                        </button>
+                        <div class="notif-dropdown">
+                            <div class="notif-header">
+                                <h5>Notifications</h5><button class="btn btn-ghost btn-sm">Mark all read</button>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>New user registration: <strong>Iris Nguyen</strong></p><span>30 min ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>Course reported inactive: <strong>Database Design</strong></p><span>2 hours
+                                        ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>System update available: <strong>v2.1.0</strong></p><span>1 day ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="theme-toggle topbar-btn">
+                        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <!-- Overview -->
+                <div id="tab-overview">
+                    <div class="page-header">
+                        <div class="page-header-row">
+                            <div>
+                                <h2>Admin <span class="text-gradient">Overview</span> ⚙️</h2>
+                                <p>Platform-wide statistics and management.</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="CL.openModal('add-user-modal')">+ Add User</button>
+                        </div>
+                    </div>
+                    <!-- Stats -->
+                    <div class="grid-4 mb-24">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-blue">👥</div>
+                            <div>
+                                <div class="stat-label">Total Users</div>
+                                <div class="stat-value" data-count="10">10</div>
+                                <div class="stat-trend up">▲ 3 this month</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-purple">📚</div>
+                            <div>
+                                <div class="stat-label">Total Courses</div>
+                                <div class="stat-value" data-count="8">8</div>
+                                <div class="stat-trend up">▲ 2 new</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-green">🎓</div>
+                            <div>
+                                <div class="stat-label">Active Students</div>
+                                <div class="stat-value" data-count="4">4</div>
+                                <div class="stat-trend up">▲ All enrolled</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-orange">📝</div>
+                            <div>
+                                <div class="stat-label">Quizzes Published</div>
+                                <div class="stat-value" data-count="5">5</div>
+                                <div class="stat-trend up">▲ 10 results</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Charts -->
+                    <div class="grid-2 mb-24">
+                        <div class="section-card" style="margin:0">
+                            <div class="section-header"><span class="section-title">📊 Course Enrollment by
+                                    Category</span></div>
+                            <div class="chart-wrap" style="height:260px"><canvas id="enrollmentChart"></canvas></div>
+                        </div>
+                        <div class="section-card" style="margin:0">
+                            <div class="section-header"><span class="section-title">📈 Platform Activity</span></div>
+                            <div class="chart-wrap" style="height:260px"><canvas id="activityChart"></canvas></div>
+                        </div>
+                    </div>
+                    <!-- Role Summary -->
+                    <div class="section-card mb-24">
+                        <div class="section-header"><span class="section-title">👤 Users by Role</span></div>
+                        <div class="grid-3">
+                            <div class="card"
+                                style="text-align:center;background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.2)">
+                                <div style="font-size:2.5rem;margin-bottom:10px">⚙️</div>
+                                <div style="font-size:2rem;font-weight:800;color:var(--danger)">3</div>
+                                <div style="color:var(--text-muted);font-size:0.88rem;margin-top:4px">Admins</div>
+                            </div>
+                            <div class="card"
+                                style="text-align:center;background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.2)">
+                                <div style="font-size:2.5rem;margin-bottom:10px">👩‍🏫</div>
+                                <div style="font-size:2rem;font-weight:800;color:var(--warning)">3</div>
+                                <div style="color:var(--text-muted);font-size:0.88rem;margin-top:4px">Teachers</div>
+                            </div>
+                            <div class="card"
+                                style="text-align:center;background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.2)">
+                                <div style="font-size:2.5rem;margin-bottom:10px">🎓</div>
+                                <div style="font-size:2rem;font-weight:800;color:var(--success)">4</div>
+                                <div style="color:var(--text-muted);font-size:0.88rem;margin-top:4px">Students</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="tab-users" style="display:none">
+                    <div class="page-header">
+                        <div class="page-header-row">
+                            <div>
+                                <h2>Manage <span class="text-gradient">Users</span></h2>
+                                <p>View, edit, and manage all platform users.</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="CL.openModal('add-user-modal')">+ Add User</button>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <div class="section-header">
+                            <span class="section-title">All Users</span>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <select class="form-control" style="width:auto;padding:6px 12px;font-size:0.82rem"
+                                    onchange="filterByRole(this.value)">
+                                    <option value="all">All Roles</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="teacher">Teacher</option>
+                                    <option value="student">Student</option>
+                                </select>
+                                <button class="btn btn-ghost btn-sm"
+                                    onclick="CL.showToast('Exporting users…','info')">Export CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Tab -->
+                <div id="tab-courses" style="display:none">
+                    <div class="page-header">
+                        <div class="page-header-row">
+                            <div>
+                                <h2>Manage <span class="text-gradient">Courses</span></h2>
+                                <p>Oversee all courses on the platform.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="admin-courses-grid" class="grid-auto"></div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="tab-analytics" style="display:none">
+                    <div class="page-header">
+                        <h2>System <span class="text-gradient">Analytics</span></h2>
+                    </div>
+                    <div class="grid-2">
+                        <div class="section-card" style="margin:0">
+                            <div class="section-header"><span class="section-title">📊 Enrollment Breakdown</span></div>
+                            <div class="chart-wrap" style="height:280px"><canvas id="enrollmentChart2"></canvas></div>
+                        </div>
+                        <div class="section-card" style="margin:0">
+                            <div class="section-header"><span class="section-title">📈 Weekly Activity</span></div>
+                            <div class="chart-wrap" style="height:280px"><canvas id="activityChart2"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="add-user-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">➕ Add New User</h3><button class="modal-close">✕</button>
+            </div>
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-control"
+                    placeholder="Jane Doe" /></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control"
+                    placeholder="jane@cloudlearn.io" type="email" /></div>
+            <div class="form-group"><label class="form-label">Role</label><select class="form-control">
+                    <option value="">Select role…</option>
+                    <option>student</option>
+                    <option>teacher</option>
+                    <option>admin</option>
+                </select></div>
+            <div class="modal-footer"><button class="btn btn-ghost" data-modal-close>Cancel</button><button
+                    class="btn btn-primary"
+                    onclick="CL.showToast('User added!','success');CL.closeModal('add-user-modal')">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">My Profile</h3><button class="modal-close">✕</button>
+            </div>
+            <div style="text-align:center;margin-bottom:20px">
+                <div class="avatar avatar-xl" style="margin:0 auto 12px">JD</div>
+                <h3>Jack Davis</h3><span class="badge badge-admin">Admin</span>
+            </div>
+            <div class="form-group"><label class="form-label">Display Name</label><input class="form-control"
+                    value="Jack Davis" /></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control"
+                    value="admin@cloudlearn.io" type="email" /></div>
+            <div class="modal-footer"><button class="btn btn-ghost" data-modal-close>Cancel</button><button
+                    class="btn btn-primary"
+                    onclick="CL.showToast('Profile updated!','success');CL.closeModal('profile-modal')">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let allUsers = [];
+        document.addEventListener('cl-data-ready', () => {
+            allUsers = CLDB.getUsers();
+            CLDB.renderUserTable('users-tbody', allUsers);
+            CLDB.renderCourseCards('admin-courses-grid', CLDB.getCourses());
+        });
+
+        function showTab(tab) {
+            ['overview', 'users', 'courses', 'analytics'].forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (el) el.style.display = t === tab ? 'block' : 'none';
+            });
+            const titles = { overview: 'Admin Overview', users: 'Manage Users', courses: 'Manage Courses', analytics: 'System Analytics' };
+            document.getElementById('page-title').textContent = titles[tab] || 'Admin';
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Lazy-init extra charts for analytics tab
+            if (tab === 'analytics') {
+                if (!window._analyticsInit) {
+                    window._analyticsInit = true;
+                    CLCharts.renderEnrollmentChart('enrollmentChart2');
+                    CLCharts.renderActivityChart('activityChart2');
+                }
+            }
+        }
+
+        function filterByRole(role) {
+            const filtered = role === 'all' ? allUsers : allUsers.filter(u => u.role === role);
+            CLDB.renderUserTable('users-tbody', filtered);
+        }
+
+        function filterTable(q) {
+            const filtered = allUsers.filter(u =>
+                u.name.toLowerCase().includes(q.toLowerCase()) || u.email.toLowerCase().includes(q.toLowerCase())
+            );
+            CLDB.renderUserTable('users-tbody', filtered);
+        }
+    </script>
+</body>
+
+</html>

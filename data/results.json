@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "studentId": 6,
+        "studentName": "Frank Green",
+        "quizId": 1,
+        "quizTitle": "Python Basics Quiz",
+        "score": 4,
+        "total": 5,
+        "percentage": 80,
+        "dateTaken": "2024-04-10",
+        "timeTaken": "12 min"
+    },
+    {
+        "id": 2,
+        "studentId": 7,
+        "studentName": "Grace Kim",
+        "quizId": 1,
+        "quizTitle": "Python Basics Quiz",
+        "score": 5,
+        "total": 5,
+        "percentage": 100,
+        "dateTaken": "2024-04-11",
+        "timeTaken": "10 min"
+    },
+    {
+        "id": 3,
+        "studentId": 8,
+        "studentName": "Henry Park",
+        "quizId": 2,
+        "quizTitle": "HTML & CSS Fundamentals",
+        "score": 3,
+        "total": 5,
+        "percentage": 60,
+        "dateTaken": "2024-04-12",
+        "timeTaken": "18 min"
+    },
+    {
+        "id": 4,
+        "studentId": 9,
+        "studentName": "Iris Nguyen",
+        "quizId": 2,
+        "quizTitle": "HTML & CSS Fundamentals",
+        "score": 4,
+        "total": 5,
+        "percentage": 80,
+        "dateTaken": "2024-04-12",
+        "timeTaken": "15 min"
+    },
+    {
+        "id": 5,
+        "studentId": 6,
+        "studentName": "Frank Green",
+        "quizId": 3,
+        "quizTitle": "ML Algorithms Quiz",
+        "score": 3,
+        "total": 4,
+        "percentage": 75,
+        "dateTaken": "2024-04-18",
+        "timeTaken": "20 min"
+    },
+    {
+        "id": 6,
+        "studentId": 7,
+        "studentName": "Grace Kim",
+        "quizId": 3,
+        "quizTitle": "ML Algorithms Quiz",
+        "score": 4,
+        "total": 4,
+        "percentage": 100,
+        "dateTaken": "2024-04-19",
+        "timeTaken": "14 min"
+    },
+    {
+        "id": 7,
+        "studentId": 8,
+        "studentName": "Henry Park",
+        "quizId": 4,
+        "quizTitle": "SQL Fundamentals",
+        "score": 2,
+        "total": 4,
+        "percentage": 50,
+        "dateTaken": "2024-04-08",
+        "timeTaken": "22 min"
+    },
+    {
+        "id": 8,
+        "studentId": 9,
+        "studentName": "Iris Nguyen",
+        "quizId": 5,
+        "quizTitle": "Cybersecurity Basics",
+        "score": 3,
+        "total": 4,
+        "percentage": 75,
+        "dateTaken": "2024-04-20",
+        "timeTaken": "13 min"
+    },
+    {
+        "id": 9,
+        "studentId": 6,
+        "studentName": "Frank Green",
+        "quizId": 5,
+        "quizTitle": "Cybersecurity Basics",
+        "score": 4,
+        "total": 4,
+        "percentage": 100,
+        "dateTaken": "2024-04-21",
+        "timeTaken": "11 min"
+    },
+    {
+        "id": 10,
+        "studentId": 8,
+        "studentName": "Henry Park",
+        "quizId": 1,
+        "quizTitle": "Python Basics Quiz",
+        "score": 2,
+        "total": 5,
+        "percentage": 40,
+        "dateTaken": "2024-04-13",
+        "timeTaken": "14 min"
+    }
+]

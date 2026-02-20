@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Alice Johnson", "email": "alice@cloudlearn.io", "role": "admin", "avatar": "AJ", "joined": "2024-01-10", "status": "active" },
+  { "id": 2, "name": "Bob Smith", "email": "bob@cloudlearn.io", "role": "admin", "avatar": "BS", "joined": "2024-01-15", "status": "active" },
+  { "id": 3, "name": "Carol White", "email": "carol@cloudlearn.io", "role": "teacher", "avatar": "CW", "joined": "2024-02-01", "status": "active" },
+  { "id": 4, "name": "David Lee", "email": "david@cloudlearn.io", "role": "teacher", "avatar": "DL", "joined": "2024-02-10", "status": "active" },
+  { "id": 5, "name": "Emma Brown", "email": "emma@cloudlearn.io", "role": "teacher", "avatar": "EB", "joined": "2024-02-20", "status": "inactive" },
+  { "id": 6, "name": "Frank Green", "email": "frank@cloudlearn.io", "role": "student", "avatar": "FG", "joined": "2024-03-01", "status": "active" },
+  { "id": 7, "name": "Grace Kim", "email": "grace@cloudlearn.io", "role": "student", "avatar": "GK", "joined": "2024-03-05", "status": "active" },
+  { "id": 8, "name": "Henry Park", "email": "henry@cloudlearn.io", "role": "student", "avatar": "HP", "joined": "2024-03-10", "status": "active" },
+  { "id": 9, "name": "Iris Nguyen", "email": "iris@cloudlearn.io", "role": "student", "avatar": "IN", "joined": "2024-03-15", "status": "active" },
+  { "id": 10, "name": "Jack Davis", "email": "jack@cloudlearn.io", "role": "admin", "avatar": "JD", "joined": "2024-01-05", "status": "active" }
+]

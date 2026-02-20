@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard – CloudLearn</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">☁</div>
+                <span class="sidebar-logo-text">Cloud<span>Learn</span></span>
+            </div>
+            <div class="sidebar-section">Main Menu</div>
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="student-dashboard.html">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a class="nav-item" href="#" onclick="showSection('courses')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    My Courses
+                    <span class="nav-badge">8</span>
+                </a>
+                <a class="nav-item" href="quiz.html">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    Quizzes
+                    <span class="nav-badge" style="background:var(--danger)">3</span>
+                </a>
+                <a class="nav-item" href="results.html">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    Results
+                </a>
+                <div class="sidebar-section">Account</div>
+                <a class="nav-item" href="#" onclick="CL.openModal('profile-modal')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar user-avatar-display">FG</div>
+                    <div class="sidebar-user-info">
+                        <p class="user-name-display">Frank Green</p>
+                        <span class="user-role-display">Student</span>
+                    </div>
+                </div>
+                <div style="padding:6px 10px 0">
+                    <button class="logout-btn btn btn-ghost btn-sm" style="width:100%;justify-content:center">Sign
+                        Out</button>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Main -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="topbar-menu-btn" id="menu-btn" aria-label="Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <span class="topbar-title">Student Dashboard</span>
+                <div class="topbar-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" placeholder="Search courses…" />
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrap">
+                        <button class="topbar-btn notif-btn" aria-label="Notifications">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                            </svg>
+                            <span class="notif-badge">4</span>
+                        </button>
+                        <div class="notif-dropdown">
+                            <div class="notif-header">
+                                <h5>Notifications</h5><button class="btn btn-ghost btn-sm">Mark all read</button>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>New quiz available: <strong>ML Algorithms</strong></p><span>2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>Your result for <strong>Python Basics</strong> is published</p>
+                                    <span>Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-dot"></div>
+                                <div class="notif-body">
+                                    <p>New course: <strong>Cloud Computing with AWS</strong></p><span>2 days ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-dot" style="background:var(--border)"></div>
+                                <div class="notif-body">
+                                    <p>Welcome to CloudLearn! 🎉</p><span>1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="theme-toggle topbar-btn" title="Toggle theme">
+                        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <button class="topbar-btn" onclick="CL.openModal('profile-modal')" title="Profile">
+                        <div class="avatar" style="width:32px;height:32px;font-size:0.75rem"
+                            class="user-avatar-display">FG</div>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Body -->
+            <div class="page-body">
+                <!-- Welcome -->
+                <div class="page-header">
+                    <div class="page-header-row">
+                        <div>
+                            <h2>Good morning, <span class="text-gradient">Frank</span> 👋</h2>
+                            <p>Here's your learning overview for today.</p>
+                        </div>
+                        <a href="quiz.html" class="btn btn-primary">Take a Quiz →</a>
+                    </div>
+                </div>
+
+                <!-- Stat Cards -->
+                <div class="grid-4 mb-24">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">📚</div>
+                        <div>
+                            <div class="stat-label">Enrolled Courses</div>
+                            <div class="stat-value" data-count="8">8</div>
+                            <div class="stat-trend up">▲ 2 this month</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-orange">✏️</div>
+                        <div>
+                            <div class="stat-label">Upcoming Quizzes</div>
+                            <div class="stat-value" data-count="3">3</div>
+                            <div class="stat-trend" style="color:var(--warning)">● Due this week</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-green">🏆</div>
+                        <div>
+                            <div class="stat-label">Avg. Score</div>
+                            <div class="stat-value">85%</div>
+                            <div class="stat-trend up">▲ +5% from last</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-purple">⏱️</div>
+                        <div>
+                            <div class="stat-label">Hours Studied</div>
+                            <div class="stat-value" data-count="42">42</div>
+                            <div class="stat-trend up">▲ 6h this week</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts + Quick Quizzes Row -->
+                <div class="grid-2 mb-24" style="grid-template-columns:2fr 1fr; gap:24px">
+                    <!-- Performance Chart -->
+                    <div class="section-card" style="margin:0">
+                        <div class="section-header">
+                            <span class="section-title">📈 Performance Over Time</span>
+                            <select class="form-control" style="width:auto;padding:6px 12px;font-size:0.82rem">
+                                <option>Last 6 months</option>
+                                <option>Last year</option>
+                            </select>
+                        </div>
+                        <div class="chart-wrap" style="height:220px">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Upcoming Quizzes -->
+                    <div class="section-card" style="margin:0">
+                        <div class="section-header"><span class="section-title">⏰ Upcoming Quizzes</span></div>
+                        <div style="display:flex;flex-direction:column;gap:12px">
+                            <div class="card card-sm" style="border-left:3px solid var(--danger)">
+                                <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px">ML Algorithms Quiz
+                                </div>
+                                <div style="font-size:0.78rem;color:var(--text-muted)">Due: Apr 25 · 4 questions · 25
+                                    min</div>
+                                <a href="quiz.html" class="btn btn-primary btn-sm" style="margin-top:10px">Start Now</a>
+                            </div>
+                            <div class="card card-sm" style="border-left:3px solid var(--warning)">
+                                <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px">Python Basics Quiz
+                                </div>
+                                <div style="font-size:0.78rem;color:var(--text-muted)">Due: Apr 27 · 5 questions · 15
+                                    min</div>
+                                <a href="quiz.html" class="btn btn-secondary btn-sm"
+                                    style="margin-top:10px">Continue</a>
+                            </div>
+                            <div class="card card-sm" style="border-left:3px solid var(--border)">
+                                <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px">Cybersecurity Basics
+                                </div>
+                                <div style="font-size:0.78rem;color:var(--text-muted)">Due: May 1 · 4 questions · 15 min
+                                </div>
+                                <a href="quiz.html" class="btn btn-ghost btn-sm" style="margin-top:10px">Preview</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Courses -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-title">📚 My Courses</span>
+                        <button class="btn btn-ghost btn-sm" onclick="showSection('courses')">View All</button>
+                    </div>
+                    <div id="course-grid" class="grid-auto"></div>
+                </div>
+
+                <!-- Recent Results -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-title">📋 Recent Quiz Results</span>
+                        <a href="results.html" class="btn btn-ghost btn-sm">See All Results</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Quiz</th>
+                                    <th>Score</th>
+                                    <th>Performance</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Python Basics Quiz</td>
+                                    <td>4/5</td>
+                                    <td>
+                                        <div class="progress-wrap">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width:80%"></div>
+                                            </div><span class="progress-label">80%</span>
+                                        </div>
+                                    </td>
+                                    <td>Apr 10</td>
+                                    <td>12 min</td>
+                                </tr>
+                                <tr>
+                                    <td>ML Algorithms Quiz</td>
+                                    <td>3/4</td>
+                                    <td>
+                                        <div class="progress-wrap">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill progress-fill-warning" style="width:75%">
+                                                </div>
+                                            </div><span class="progress-label">75%</span>
+                                        </div>
+                                    </td>
+                                    <td>Apr 18</td>
+                                    <td>20 min</td>
+                                </tr>
+                                <tr>
+                                    <td>Cybersecurity Basics</td>
+                                    <td>4/4</td>
+                                    <td>
+                                        <div class="progress-wrap">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill progress-fill-success" style="width:100%">
+                                                </div>
+                                            </div><span class="progress-label">100%</span>
+                                        </div>
+                                    </td>
+                                    <td>Apr 21</td>
+                                    <td>11 min</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div><!-- /page-body -->
+        </main>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">My Profile</h3>
+                <button class="modal-close">✕</button>
+            </div>
+            <div style="text-align:center;margin-bottom:20px">
+                <div class="avatar avatar-xl" style="margin:0 auto 12px">FG</div>
+                <h3 class="user-name-display">Frank Green</h3>
+                <span class="badge badge-student">Student</span>
+            </div>
+            <div class="form-group"><label class="form-label">Display Name</label><input class="form-control"
+                    value="Frank Green" /></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control"
+                    value="frank@cloudlearn.io" type="email" /></div>
+            <div class="form-group"><label class="form-label">Bio</label><textarea class="form-control" rows="3"
+                    placeholder="Tell us about yourself…"></textarea></div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" data-modal-close>Cancel</button>
+                <button class="btn btn-primary"
+                    onclick="CL.showToast('Profile updated!','success');CL.closeModal('profile-modal')">Save
+                    Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('cl-data-ready', () => {
+            CLDB.renderCourseCards('course-grid', CLDB.getCourses(true));
+        });
+        function showSection(sec) {
+            document.querySelector('.topbar-title').textContent = sec.charAt(0).toUpperCase() + sec.slice(1);
+        }
+    </script>
+</body>
+
+</html>

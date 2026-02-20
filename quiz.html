@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Take Quiz – CloudLearn</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body style="background:var(--bg)">
+    <!-- Topbar minimal -->
+    <header class="topbar" style="margin-left:0;position:sticky;top:0;z-index:50">
+        <a href="student-dashboard.html" class="btn btn-ghost btn-sm">← Back</a>
+        <span class="topbar-title">Quiz Attempt</span>
+        <div class="topbar-actions">
+            <button class="theme-toggle topbar-btn">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="quiz-shell">
+        <!-- Quiz header bar -->
+        <div class="quiz-header-bar">
+            <div>
+                <h3 id="quiz-title" style="margin-bottom:4px">Python Basics Quiz</h3>
+                <p id="quiz-subtitle" style="font-size:0.85rem;margin:0">5 Questions · 15 minutes</p>
+            </div>
+            <div class="quiz-timer" id="timer">⏱ 15:00</div>
+        </div>
+
+        <!-- Progress bar -->
+        <div style="margin-bottom:24px">
+            <div
+                style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);margin-bottom:8px">
+                <span>Question <span id="q-curr">1</span> of <span id="q-total">5</span></span>
+                <span id="q-percent">20%</span>
+            </div>
+            <div class="progress-bar" style="height:8px">
+                <div class="progress-fill" id="q-bar" style="width:20%;transition:width 0.4s ease"></div>
+            </div>
+            <!-- Question dots -->
+            <div id="q-dots" style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"></div>
+        </div>
+
+        <!-- Question card -->
+        <div class="question-card" id="question-card">
+            <div id="question-text" class="question-title">Loading…</div>
+            <div id="options-list"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="quiz-nav">
+            <button class="btn btn-ghost" id="prev-btn" onclick="navigate(-1)" disabled>← Previous</button>
+            <span class="quiz-progress-label" id="answered-label">0 answered</span>
+            <button class="btn btn-primary" id="next-btn" onclick="navigate(1)">Next →</button>
+        </div>
+    </div>
+
+    <!-- Submit confirmation modal -->
+    <div class="modal-overlay" id="submit-modal">
+        <div class="modal" style="text-align:center">
+            <div style="font-size:3rem;margin-bottom:16px">🎉</div>
+            <h3 class="modal-title" style="justify-content:center;margin-bottom:8px">Submit Quiz?</h3>
+            <p style="color:var(--text-muted);margin-bottom:0">You've answered <strong id="submit-answered">0</strong>
+                of <strong id="submit-total">5</strong> questions.</p>
+            <div class="modal-footer" style="justify-content:center;margin-top:24px">
+                <button class="btn btn-ghost" data-modal-close>Review Answers</button>
+                <button class="btn btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        const QUIZ = {
+            title: 'Python Basics Quiz',
+            duration: 15,
+            questions: [
+                { question: "What is the output of print(type(42))?", options: ["<class 'int'>", "<class 'float'>", "<class 'str'>", "<class 'num'>"], answer: 0 },
+                { question: "Which keyword is used to define a function in Python?", options: ["func", "function", "def", "define"], answer: 2 },
+                { question: "What does len([1,2,3]) return?", options: ["2", "3", "4", "1"], answer: 1 },
+                { question: "Which of these is a mutable data type?", options: ["tuple", "string", "list", "int"], answer: 2 },
+                { question: "How do you start a comment in Python?", options: ["//", "#", "/*", "--"], answer: 1 }
+            ]
+        };
+
+        let current = 0;
+        const selected = new Array(QUIZ.questions.length).fill(null);
+        const total = QUIZ.questions.length;
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        // Init
+        document.getElementById('quiz-title').textContent = QUIZ.title;
+        document.getElementById('quiz-subtitle').textContent = `${total} Questions · ${QUIZ.duration} minutes`;
+        document.getElementById('q-total').textContent = total;
+        document.getElementById('submit-total').textContent = total;
+
+        // Question dots
+        const dotsContainer = document.getElementById('q-dots');
+        QUIZ.questions.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.id = 'dot-' + i;
+            dot.style.cssText = `width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.2s;color:var(--text-muted);background:var(--bg-card)`;
+            dot.textContent = i + 1;
+            dot.onclick = () => { current = i; renderQuestion(); };
+            dotsContainer.appendChild(dot);
+        });
+
+        function renderQuestion() {
+            const q = QUIZ.questions[current];
+            document.getElementById('q-curr').textContent = current + 1;
+            const pct = Math.round(((current + 1) / total) * 100);
+            document.getElementById('q-percent').textContent = pct + '%';
+            document.getElementById('q-bar').style.width = pct + '%';
+            document.getElementById('question-text').textContent = `${current + 1}. ${q.question}`;
+            document.getElementById('prev-btn').disabled = current === 0;
+            const isLast = current === total - 1;
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = isLast ? 'Submit Quiz →' : 'Next →';
+            nextBtn.onclick = isLast ? showSubmitModal : () => navigate(1);
+
+            // Options
+            const ol = document.getElementById('options-list');
+            ol.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn' + (selected[current] === i ? ' selected' : '');
+                btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span>${opt}`;
+                btn.onclick = () => selectOption(i);
+                ol.appendChild(btn);
+            });
+
+            // Dots
+            QUIZ.questions.forEach((_, i) => {
+                const dot = document.getElementById('dot-' + i);
+                dot.style.background = i === current ? 'var(--primary)' : selected[i] !== null ? 'rgba(91,108,246,0.15)' : 'var(--bg-card)';
+                dot.style.color = i === current ? 'white' : selected[i] !== null ? 'var(--primary)' : 'var(--text-muted)';
+                dot.style.borderColor = i === current ? 'var(--primary)' : selected[i] !== null ? 'var(--primary)' : 'var(--border)';
+            });
+
+            const answeredCount = selected.filter(s => s !== null).length;
+            document.getElementById('answered-label').textContent = `${answeredCount} answered`;
+        }
+
+        function selectOption(idx) {
+            selected[current] = idx;
+            renderQuestion();
+        }
+
+        function navigate(dir) {
+            const next = current + dir;
+            if (next >= 0 && next < total) { current = next; renderQuestion(); }
+        }
+
+        function showSubmitModal() {
+            const answered = selected.filter(s => s !== null).length;
+            document.getElementById('submit-answered').textContent = answered;
+            CL.openModal('submit-modal');
+        }
+
+        function submitQuiz() {
+            const score = QUIZ.questions.reduce((acc, q, i) => acc + (selected[i] === q.answer ? 1 : 0), 0);
+            const pct = Math.round((score / total) * 100);
+            localStorage.setItem('cl-last-result', JSON.stringify({ score, total, pct, quiz: QUIZ.title }));
+            window.location.href = 'results.html';
+        }
+
+        // Timer
+        let seconds = QUIZ.duration * 60;
+        const timerEl = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            seconds--;
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            timerEl.textContent = `⏱ ${m}:${s}`;
+            if (seconds <= 60) timerEl.style.background = 'rgba(239,68,68,0.2)';
+            if (seconds <= 0) { clearInterval(countdown); submitQuiz(); }
+        }, 1000);
+
+        renderQuestion();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,294 @@
+[
+    {
+        "id": 1,
+        "title": "Python Basics Quiz",
+        "courseId": 1,
+        "dueDate": "2024-04-15",
+        "duration": 15,
+        "totalQuestions": 5,
+        "questions": [
+            {
+                "id": 1,
+                "question": "What is the output of print(type(42))?",
+                "options": [
+                    "<class 'int'>",
+                    "<class 'float'>",
+                    "<class 'str'>",
+                    "<class 'num'>"
+                ],
+                "answer": 0
+            },
+            {
+                "id": 2,
+                "question": "Which keyword is used to define a function in Python?",
+                "options": [
+                    "func",
+                    "function",
+                    "def",
+                    "define"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 3,
+                "question": "What does len([1,2,3]) return?",
+                "options": [
+                    "2",
+                    "3",
+                    "4",
+                    "1"
+                ],
+                "answer": 1
+            },
+            {
+                "id": 4,
+                "question": "Which of these is a mutable data type?",
+                "options": [
+                    "tuple",
+                    "string",
+                    "list",
+                    "int"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 5,
+                "question": "How do you start a comment in Python?",
+                "options": [
+                    "//",
+                    "#",
+                    "/*",
+                    "--"
+                ],
+                "answer": 1
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "HTML & CSS Fundamentals",
+        "courseId": 2,
+        "dueDate": "2024-04-20",
+        "duration": 20,
+        "totalQuestions": 5,
+        "questions": [
+            {
+                "id": 1,
+                "question": "What does HTML stand for?",
+                "options": [
+                    "HyperText Markup Language",
+                    "High Text Machine Language",
+                    "HyperText Machine Language",
+                    "None"
+                ],
+                "answer": 0
+            },
+            {
+                "id": 2,
+                "question": "Which CSS property changes text color?",
+                "options": [
+                    "font-color",
+                    "text-color",
+                    "color",
+                    "foreground"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 3,
+                "question": "Which tag is used for the largest heading?",
+                "options": [
+                    "<h6>",
+                    "<h3>",
+                    "<h1>",
+                    "<heading>"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 4,
+                "question": "What property makes a flex container?",
+                "options": [
+                    "display: block",
+                    "display: flex",
+                    "display: grid",
+                    "position: flex"
+                ],
+                "answer": 1
+            },
+            {
+                "id": 5,
+                "question": "Which attribute specifies an image URL?",
+                "options": [
+                    "href",
+                    "src",
+                    "link",
+                    "url"
+                ],
+                "answer": 1
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "ML Algorithms Quiz",
+        "courseId": 4,
+        "dueDate": "2024-04-25",
+        "duration": 25,
+        "totalQuestions": 4,
+        "questions": [
+            {
+                "id": 1,
+                "question": "What type of learning uses labeled data?",
+                "options": [
+                    "Unsupervised",
+                    "Reinforcement",
+                    "Supervised",
+                    "Semi-supervised"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 2,
+                "question": "Which algorithm is used for classification?",
+                "options": [
+                    "K-Means",
+                    "Linear Regression",
+                    "Decision Tree",
+                    "PCA"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 3,
+                "question": "What does overfitting mean?",
+                "options": [
+                    "Model too simple",
+                    "Model too complex for training data",
+                    "Model with high bias",
+                    "None"
+                ],
+                "answer": 1
+            },
+            {
+                "id": 4,
+                "question": "What is gradient descent used for?",
+                "options": [
+                    "Data cleaning",
+                    "Optimization",
+                    "Visualization",
+                    "Feature selection"
+                ],
+                "answer": 1
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "SQL Fundamentals",
+        "courseId": 5,
+        "dueDate": "2024-04-10",
+        "duration": 20,
+        "totalQuestions": 4,
+        "questions": [
+            {
+                "id": 1,
+                "question": "What does SELECT * FROM users return?",
+                "options": [
+                    "First row",
+                    "All columns from users",
+                    "Count of rows",
+                    "None"
+                ],
+                "answer": 1
+            },
+            {
+                "id": 2,
+                "question": "Which clause filters rows?",
+                "options": [
+                    "ORDER BY",
+                    "GROUP BY",
+                    "WHERE",
+                    "HAVING"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 3,
+                "question": "Which JOIN returns all rows from both tables?",
+                "options": [
+                    "INNER JOIN",
+                    "LEFT JOIN",
+                    "RIGHT JOIN",
+                    "FULL OUTER JOIN"
+                ],
+                "answer": 3
+            },
+            {
+                "id": 4,
+                "question": "What does PRIMARY KEY enforce?",
+                "options": [
+                    "Uniqueness only",
+                    "Not null only",
+                    "Uniqueness and not null",
+                    "None"
+                ],
+                "answer": 2
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Cybersecurity Basics",
+        "courseId": 8,
+        "dueDate": "2024-05-01",
+        "duration": 15,
+        "totalQuestions": 4,
+        "questions": [
+            {
+                "id": 1,
+                "question": "What is phishing?",
+                "options": [
+                    "A type of firewall",
+                    "Social engineering attack via fake emails",
+                    "Network protocol",
+                    "Encryption method"
+                ],
+                "answer": 1
+            },
+            {
+                "id": 2,
+                "question": "What does HTTPS provide?",
+                "options": [
+                    "Speed",
+                    "Anonymity",
+                    "Encrypted connection",
+                    "None"
+                ],
+                "answer": 2
+            },
+            {
+                "id": 3,
+                "question": "What is a brute force attack?",
+                "options": [
+                    "DDoS attack",
+                    "Guessing passwords repeatedly",
+                    "SQL injection",
+                    "Man-in-the-middle"
+                ],
+                "answer": 1
+            },
+            {
+                "id": 4,
+                "question": "What does 2FA stand for?",
+                "options": [
+                    "Two-Factor Authentication",
+                    "Two-Firewall Access",
+                    "Twice Fail Alert",
+                    "None"
+                ],
+                "answer": 0
+            }
+        ]
+    }
+]
